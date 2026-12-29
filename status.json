@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:29:12-04:00",
+ "updated": "2026-12-29T13:15:01-04:00",
  "checks": [
   {
    "group": "Trabajos",
@@ -32,9 +32,9 @@
   {
    "group": "Trabajos",
    "name": "Preparación de la app",
-   "status": "ok",
-   "text": "Terminó bien.",
-   "look": ""
+   "status": "fail",
+   "text": "Falló.",
+   "look": "Historial del trabajo en SQL Server"
   },
   {
    "group": "Trabajos",
@@ -54,7 +54,7 @@
    "group": "Datos nuevos",
    "name": "Ventas de ayer",
    "status": "ok",
-   "text": "Llegaron las del domingo 27/12.",
+   "text": "Llegaron las del lunes 28/12.",
    "look": ""
   },
   {
@@ -116,9 +116,9 @@
   {
    "group": "App del predictor",
    "name": "Datos del día",
-   "status": "ok",
-   "text": "Tiene los datos hasta la semana del 24/12.",
-   "look": ""
+   "status": "fail",
+   "text": "No se actualizó después de la última preparación de datos.",
+   "look": "Historial del trabajo en SQL Server"
   }
  ],
  "history": [
@@ -126,6 +126,14 @@
    "date": "2026-12-28",
    "status": "ok",
    "problems": []
+  },
+  {
+   "date": "2026-12-29",
+   "status": "fail",
+   "problems": [
+    "Preparación de la app",
+    "Datos del día"
+   ]
   }
  ]
 }
