@@ -1,0 +1,131 @@
+{
+ "updated": "2026-12-28T22:11:19-04:00",
+ "checks": [
+  {
+   "group": "Trabajos",
+   "name": "Catálogos",
+   "status": "ok",
+   "text": "11 de 11 terminaron bien.",
+   "look": ""
+  },
+  {
+   "group": "Trabajos",
+   "name": "Ventas de Bolivia",
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
+  },
+  {
+   "group": "Trabajos",
+   "name": "Ventas por sala",
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
+  },
+  {
+   "group": "Trabajos",
+   "name": "Ventas LATAM",
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
+  },
+  {
+   "group": "Trabajos",
+   "name": "Preparación de la app",
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
+  },
+  {
+   "group": "Trabajos",
+   "name": "Recarga de los domingos",
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
+  },
+  {
+   "group": "Trabajos",
+   "name": "Entrenamiento mensual",
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
+  },
+  {
+   "group": "Datos nuevos",
+   "name": "Ventas de ayer",
+   "status": "ok",
+   "text": "Llegaron las del domingo 27/12.",
+   "look": ""
+  },
+  {
+   "group": "Datos nuevos",
+   "name": "Días sin ventas",
+   "status": "ok",
+   "text": "Las últimas 4 semanas cerradas están completas.",
+   "look": ""
+  },
+  {
+   "group": "Datos nuevos",
+   "name": "Países de LATAM",
+   "status": "ok",
+   "text": "Están los 17 países.",
+   "look": ""
+  },
+  {
+   "group": "Datos nuevos",
+   "name": "Nombres de películas y cines",
+   "status": "ok",
+   "text": "Todas las películas y los cines recientes tienen nombre.",
+   "look": ""
+  },
+  {
+   "group": "Datos que coinciden",
+   "name": "Filas repetidas",
+   "status": "ok",
+   "text": "No hay filas repetidas.",
+   "look": ""
+  },
+  {
+   "group": "Datos que coinciden",
+   "name": "Datos de Power BI",
+   "status": "ok",
+   "text": "Tienen las mismas filas que los datos originales.",
+   "look": ""
+  },
+  {
+   "group": "Datos que coinciden",
+   "name": "Ventas por sala y por cine",
+   "status": "ok",
+   "text": "Coinciden en las últimas 3 semanas cerradas.",
+   "look": ""
+  },
+  {
+   "group": "Datos que coinciden",
+   "name": "Bolivia en LATAM y en ventas",
+   "status": "ok",
+   "text": "Coinciden en las últimas 3 semanas cerradas.",
+   "look": ""
+  },
+  {
+   "group": "App del predictor",
+   "name": "Funcionamiento",
+   "status": "ok",
+   "text": "Responde.",
+   "look": ""
+  },
+  {
+   "group": "App del predictor",
+   "name": "Datos del día",
+   "status": "ok",
+   "text": "Tiene los datos hasta la semana del 24/12.",
+   "look": ""
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-28",
+   "status": "ok",
+   "problems": []
+  }
+ ]
+}
