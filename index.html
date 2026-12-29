@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Monitoreo · Andes Films</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root { --blue: #0061a8; --light: #ebf3f9; --ink: #00232f; --muted: #546a74; --line: #e6ecef;
+        --red: #b3261e; --red-light: #fcefee; --amber: #8a5a00; --amber-mark: #e0a020; --amber-light: #fdf6e6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.45 Figtree, "Segoe UI", system-ui, sans-serif; }
+header, main { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+header img { height: 42px; }
+header span { border-left: 1px solid #cfdae0; margin-left: 16px; padding-left: 16px; font-weight: 600; }
+.rule { border-bottom: 1px solid var(--line); }
+#summary { border-left: 6px solid var(--blue); border-radius: 10px; padding: 22px 24px; margin: 28px 0 32px; background: var(--light); }
+#summary h1 { margin: 0; font-size: 2rem; line-height: 1.2; color: var(--blue); }
+#summary p { margin: 6px 0 0; color: var(--muted); }
+#summary.fail { background: var(--red-light); border-color: var(--red); } #summary.fail h1 { color: var(--red); }
+#summary.review { background: var(--amber-light); border-color: var(--amber-mark); } #summary.review h1 { color: var(--amber); }
+h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--blue); }
+section { margin-bottom: 34px; }
+.row { display: grid; grid-template-columns: 270px 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row .name { position: relative; padding-left: 30px; }
+.row .name::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%;
+                     background: var(--light); color: var(--blue); font-size: 12px; font-weight: 700; line-height: 19px; text-align: center; }
+.row.fail .name::before { content: "✕"; background: var(--red); color: #fff; }
+.row.review .name::before { content: "!"; background: var(--amber-mark); color: var(--ink); }
+.row .text { color: var(--muted); }
+.row .look { display: block; font-size: .875rem; }
+.row.fail .name, .row.fail strong { color: var(--red); } .row.review .name, .row.review strong { color: var(--amber); }
+.row.fail .name, .row.review .name { font-weight: 700; }
+.row.fail .text, .row.review .text { color: var(--ink); }
+.old { opacity: .5; }
+#days { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; margin: 10px 0 6px; }
+#days button { height: 30px; padding: 0; border: 0; border-radius: 3px; background: var(--blue); cursor: pointer; }
+#days .review { background: var(--amber-mark); } #days .fail { background: var(--red); }
+#days .none { background: #fff; border: 1px dashed #b4c2c9; }
+#days button:focus-visible, #days button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; }
+#day { min-height: 1.5em; margin: 8px 0 0; }
+.legend { color: var(--muted); font-size: .875rem; margin: 0; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; background: var(--blue); }
+.legend span { display: inline-block; margin-right: 10px; } .legend .review { background: var(--amber-mark); } .legend .fail { background: var(--red); }
+.legend .none { background: #fff; border: 1px dashed #b4c2c9; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .row { grid-template-columns: 1fr; }
+  .row .text { padding-left: 30px; }
+  #days { grid-template-columns: repeat(15, 1fr); }
+  #summary h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<div class="rule"><header><img src="logo_andes_films.png" alt="Andes Films"><span>Monitoreo</span></header></div>
+<main>
+  <div id="summary" role="status"><h1>Cargando…</h1><p></p></div>
+  <section id="history" hidden>
+    <h2>Últimos 30 días</h2>
+    <p class="legend"><span><i></i>Todo bien</span> <span><i class="review"></i>Para revisar</span> <span><i class="fail"></i>Con problemas</span> <span><i class="none"></i>Sin control</span></p>
+    <div id="days"></div>
+    <div class="ends"><span id="from"></span><span>Hoy</span></div>
+    <p id="day" aria-live="polite">Toque un día para ver el detalle.</p>
+  </section>
+  <div id="groups"></div>
+</main>
+<script>
+const LATE_HOURS = 25;   // el control corre a las 13:15: después de las 14:15 del día siguiente, algo pasó
+const ZONE = 'America/La_Paz';
+const $ = id => document.getElementById(id);
+const el = (tag, css, text) => { const e = document.createElement(tag); if (css) e.className = css; if (text) e.textContent = text; return e; };
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const dayKey = date => date.toLocaleDateString('en-CA', {timeZone: ZONE});
+const dayName = key => new Date(key + 'T12:00:00Z').toLocaleDateString('es', {timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long'});
+let shown = '';
+
+function summary(css, title, text) {
+  $('summary').className = css; $('summary').children[0].textContent = title; $('summary').children[1].textContent = text;
+}
+
+function draw(data) {
+  const now = new Date(), updated = new Date(data.updated), hours = (now - updated) / 36e5;
+  const time = updated.toLocaleTimeString('es', {timeZone: ZONE, hour: '2-digit', minute: '2-digit', hour12: false});
+  const when = dayName(dayKey(updated)) + ' a las ' + time;
+  const count = s => data.checks.filter(c => c.status === s).length, fail = count('fail'), review = count('review');
+  const late = !(hours <= LATE_HOURS);
+  if (late) summary('fail', 'Sin actualizar', 'El último control fue el ' + when + '. El servidor puede estar apagado, sin internet o con una falla. Lo de abajo ya no es actual.');
+  else if (fail) summary('fail', plural(fail, 'problema', 'problemas') + (review ? ' y ' + review + ' para revisar' : ''), 'Último control: ' + when + '.');
+  else if (review) summary('review', review + ' para revisar', 'Último control: ' + when + '.');
+  else summary('', 'Todo bien', 'Último control: ' + when + '.');
+
+  $('groups').className = late ? 'old' : '';
+  $('groups').replaceChildren(...[...new Set(data.checks.map(c => c.group))].map(group => {
+    const box = el('section'); box.append(el('h2', '', group));
+    for (const c of data.checks.filter(c => c.group === group)) {
+      const row = el('div', 'row ' + c.status), text = el('div', 'text');
+      if (c.status !== 'ok') text.append(el('strong', '', c.status === 'fail' ? 'Problema. ' : 'Revisar. '));
+      text.append(c.text);
+      if (c.look) text.append(el('span', 'look', 'Dónde mirar: ' + c.look));
+      row.append(el('div', 'name', c.name), text); box.append(row);
+    }
+    return box;
+  }));
+
+  const byDay = Object.fromEntries(data.history.map(h => [h.date, h])), today = dayKey(now), keys = [];
+  for (let i = 29; i >= 0; i--) keys.push(new Date(Date.parse(today + 'T12:00:00Z') - i * 864e5).toISOString().slice(0, 10));
+  $('days').replaceChildren(...keys.map(key => {
+    const h = byDay[key], b = el('button', h ? h.status : 'none');
+    const text = dayName(key) + ': ' + (!h ? 'sin control' : h.problems.length ? h.problems.join(', ') : 'todo bien') + '.';
+    b.type = 'button'; b.title = text; b.setAttribute('aria-label', text); b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { for (const x of $('days').children) x.setAttribute('aria-pressed', x === b); $('day').textContent = text[0].toUpperCase() + text.slice(1); };
+    return b;
+  }));
+  $('from').textContent = dayName(keys[0]).replace(/^.*, /, '');
+  $('history').hidden = false;
+}
+
+async function load() {
+  try {
+    const answer = await fetch('status.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!answer.ok) throw new Error(answer.status);
+    const text = await answer.text(), key = text + dayKey(new Date()) + new Date().getHours();
+    if (key !== shown) { draw(JSON.parse(text)); shown = key; }
+  } catch (e) {
+    if (!shown) summary('fail', 'No se pudo leer el control', 'Revise su conexión y vuelva a abrir la página. Si sigue igual, el servidor todavía no publicó ningún resultado.');
+  }
+}
+load(); setInterval(load, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
