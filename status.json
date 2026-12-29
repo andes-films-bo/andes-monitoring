@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:15:01-04:00",
+ "updated": "2026-12-29T17:28:28-04:00",
  "checks": [
   {
    "group": "Trabajos",
@@ -32,9 +32,9 @@
   {
    "group": "Trabajos",
    "name": "Preparación de la app",
-   "status": "fail",
-   "text": "Falló.",
-   "look": "Historial del trabajo en SQL Server"
+   "status": "ok",
+   "text": "Terminó bien.",
+   "look": ""
   },
   {
    "group": "Trabajos",
@@ -116,9 +116,9 @@
   {
    "group": "App del predictor",
    "name": "Datos del día",
-   "status": "fail",
-   "text": "No se actualizó después de la última preparación de datos.",
-   "look": "Historial del trabajo en SQL Server"
+   "status": "ok",
+   "text": "Tiene los datos hasta la semana del 24/12.",
+   "look": ""
   }
  ],
  "history": [
@@ -129,11 +129,8 @@
   },
   {
    "date": "2026-12-29",
-   "status": "fail",
-   "problems": [
-    "Preparación de la app",
-    "Datos del día"
-   ]
+   "status": "ok",
+   "problems": []
   }
  ]
 }
