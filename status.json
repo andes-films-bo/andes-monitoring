@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:15:01-04:00",
+ "updated": "2027-01-01T13:15:01-04:00",
  "checks": [
   {
    "group": "Trabajos",
@@ -54,7 +54,7 @@
    "group": "Datos nuevos",
    "name": "Ventas de ayer",
    "status": "ok",
-   "text": "Llegaron las del miércoles 30/12.",
+   "text": "Llegaron las del jueves 31/12.",
    "look": ""
   },
   {
@@ -117,7 +117,7 @@
    "group": "App del predictor",
    "name": "Datos del día",
    "status": "ok",
-   "text": "Tiene los datos hasta la semana del 24/12.",
+   "text": "Tiene los datos hasta la semana del 31/12.",
    "look": ""
   }
  ],
@@ -139,6 +139,11 @@
   },
   {
    "date": "2026-12-31",
+   "status": "ok",
+   "problems": []
+  },
+  {
+   "date": "2027-01-01",
    "status": "ok",
    "problems": []
   }
