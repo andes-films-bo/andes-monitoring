@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:15:01-04:00",
+ "updated": "2027-01-02T13:15:00-04:00",
  "checks": [
   {
    "group": "Trabajos",
@@ -54,7 +54,7 @@
    "group": "Datos nuevos",
    "name": "Ventas de ayer",
    "status": "ok",
-   "text": "Llegaron las del jueves 31/12.",
+   "text": "Llegaron las del viernes 01/01.",
    "look": ""
   },
   {
@@ -144,6 +144,11 @@
   },
   {
    "date": "2027-01-01",
+   "status": "ok",
+   "problems": []
+  },
+  {
+   "date": "2027-01-02",
    "status": "ok",
    "problems": []
   }
